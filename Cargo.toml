@@ -1,7 +1,6 @@
 [package]
 name = "threema-gateway"
-version = "0.21.0"
-authors = ["Threema GmbH <opensource@threema.ch>"]
+version = "0.21.1"
 documentation = "https://docs.rs/threema-gateway"
 repository = "https://github.com/threema-ch/threema-msgapi-sdk-rust/"
 license = "MIT OR Apache-2.0"
