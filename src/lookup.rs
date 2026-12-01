@@ -405,9 +405,16 @@ pub(crate) async fn lookup_capabilities(
 
 #[cfg(test)]
 mod tests {
-    use crate::errors::ApiError;
+    use crate::{errors::ApiError, protocol::ThreemaId};
 
     use super::{Capabilities, LookupCriterion};
+
+    #[test]
+    fn serialize_threema_id_to_json() {
+        let id = ThreemaId::try_from("ECHOECHO").unwrap();
+        let json = serde_json::to_string(&id).unwrap();
+        assert_eq!(json, "\"ECHOECHO\"");
+    }
 
     mod lookup_criterion_hash {
         use super::*;
