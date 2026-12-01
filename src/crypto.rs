@@ -374,8 +374,6 @@ pub fn decrypt_file_data(
     reason = "Tests"
 )]
 mod test {
-    use std::str::FromStr as _;
-
     use rstest::rstest;
 
     use crate::{

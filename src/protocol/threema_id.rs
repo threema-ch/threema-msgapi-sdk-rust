@@ -2,7 +2,7 @@
 
 use std::{fmt, str, str::FromStr};
 
-use serde::{Deserialize, Serialize, de};
+use serde::{Deserialize, Serialize, Serializer, de};
 use thiserror::Error;
 
 /// Invalid [`ThreemaId`].
@@ -18,7 +18,7 @@ pub enum ThreemaIdError {
 }
 
 /// A valid Threema ID.
-#[derive(Clone, Copy, Eq, Hash, PartialEq, Serialize)]
+#[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub struct ThreemaId([u8; Self::LENGTH]);
 
 impl ThreemaId {
@@ -64,6 +64,12 @@ impl fmt::Debug for ThreemaId {
 impl From<ThreemaId> for String {
     fn from(id: ThreemaId) -> Self {
         id.as_str().to_owned()
+    }
+}
+
+impl Serialize for ThreemaId {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
     }
 }
 

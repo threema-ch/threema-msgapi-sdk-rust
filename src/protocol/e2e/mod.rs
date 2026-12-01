@@ -229,6 +229,12 @@ impl From<String> for E2eMessage {
     }
 }
 
+impl From<&str> for E2eMessage {
+    fn from(value: &str) -> Self {
+        E2eMessage::Text(value.to_owned())
+    }
+}
+
 impl From<file::FileMessage> for E2eMessage {
     fn from(value: file::FileMessage) -> Self {
         E2eMessage::File(value)
@@ -757,7 +763,15 @@ mod tests {
         #[test]
         fn string() {
             let msg = E2eMessage::from("hello".to_owned());
-            assert_eq!(msg, E2eMessage::Text("hello".into()));
+            let into_msg: E2eMessage = String::from("hello").into();
+            assert_eq!(msg, into_msg);
+        }
+
+        #[test]
+        fn string_slice() {
+            let msg = E2eMessage::from("hello".to_owned());
+            let into_msg: E2eMessage = "hello".into();
+            assert_eq!(msg, into_msg);
         }
 
         #[test]

@@ -11,10 +11,13 @@ Possible log types:
 - `[fixed]` for any bug fixes.
 - `[security]` to invite users to upgrade in case of vulnerabilities.
 
+## Releases
+
 ### Unreleased
 
 - [added] Optional [sqlx](https://docs.rs/sqlx/) support for the following
   newtypes: `ThreemaId`, `MessageId`, `BlobId`, `RecipientKey`
+- [fixed] Serialize `ThreemaId` to string, needed for JSON requests.
 
 ### v0.21.0 (2026-06-02)
 
